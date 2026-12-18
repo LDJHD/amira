@@ -1,0 +1,32 @@
+import { getRates } from "@/lib/data";
+import { dateTime } from "@/lib/format";
+import { updateRates } from "../../actions";
+
+export default async function RatesAdmin({ searchParams }: PageProps<"/admin/cours">) {
+  const [rates, sp] = await Promise.all([getRates(), searchParams]);
+  return (
+    <div className="max-w-2xl space-y-6">
+      <h1 className="font-serif text-4xl">Cours de l&apos;or</h1>
+      <p className="text-sm text-muted">Tous les prix du site sont recalculés instantanément à partir de ces cours (prix = poids × (cours + façon)). Dernière mise à jour : {rates[0] ? dateTime(rates[0].updated_at) : "—"}.</p>
+      {sp.ok && <p className="bg-emerald/10 p-3 text-sm text-emerald">✓ Cours enregistrés, prix du site mis à jour.</p>}
+      <form action={updateRates} className="bg-white p-6">
+        <table className="w-full text-sm">
+          <thead><tr className="text-left text-xs tracking-wide text-muted uppercase"><th className="pb-3">Carat</th><th className="pb-3">Vente (EGP/g)</th><th className="pb-3">Rachat (EGP/g)</th></tr></thead>
+          <tbody>
+            {[24, 21, 18].map((k) => {
+              const r = rates.find((x) => x.karat === k);
+              return (
+                <tr key={k}>
+                  <td className="py-2 font-serif text-xl">{k}K</td>
+                  <td className="py-2 pr-3"><input name={`sell_${k}`} type="number" step="0.01" min="1" defaultValue={r?.sell_per_gram} className="field" required /></td>
+                  <td className="py-2"><input name={`buy_${k}`} type="number" step="0.01" min="1" defaultValue={r?.buy_per_gram} className="field" required /></td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+        <button className="btn btn-dark mt-6">Enregistrer les cours</button>
+      </form>
+    </div>
+  );
+}

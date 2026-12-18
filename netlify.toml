@@ -1,0 +1,22 @@
+# Déploiement Netlify — l'adaptateur Next.js est détecté et installé automatiquement.
+# Variables à définir dans Netlify : voir la section « Mise en ligne » du README.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_TELEMETRY_DISABLED = "1"
+  # numéro public, affiché sur le site : ce n'est pas un secret
+  SECRETS_SCAN_OMIT_KEYS = "NEXT_PUBLIC_WHATSAPP"
+
+# Photos et vidéos : gardées un jour par le navigateur
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/videos/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
