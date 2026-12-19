@@ -93,7 +93,7 @@ const zh: Dict = {
     ctaShop: "浏览系列",
     ctaShabka: "聘礼与婚礼",
     todayRate: "今日 21K 金价：",
-    heroAlt: "雕花 21K 金手镯",
+    heroAlt: "金色新娘首饰套装与手镯",
     rateLabel: "{k}K 黄金",
     buyback: "回收价：{p} / 克",
     updated: "更新于 {d}",

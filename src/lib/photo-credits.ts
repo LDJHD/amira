@@ -321,11 +321,11 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Gold_souk.jpg"
   },
   {
-    "file": "/images/site/hero.jpg",
-    "title": "Gold bangles with intricate patterns in a jewelry display Bangladesh 02",
-    "author": "A S M Jobaer",
+    "file": "/images/site/hero-parure.jpg",
+    "title": "Oppana - traditional dance of Muslim community - India (photo recadrée)",
+    "author": "TAPAS KUMAR HALDER",
     "license": "CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Gold_bangles_with_intricate_patterns_in_a_jewelry_display_Bangladesh_02.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Oppana_-_traditional_dance_of_Muslim_community_-_India.jpg"
   },
   {
     "file": "/images/site/souk.jpg",

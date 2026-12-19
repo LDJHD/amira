@@ -94,7 +94,7 @@ const pt: Dict = {
     ctaShop: "Descobrir a coleção",
     ctaShabka: "Shabka e casamento",
     todayRate: "Ouro de 21 quilates hoje:",
-    heroAlt: "Pulseiras cinzeladas em ouro de 21 quilates",
+    heroAlt: "Conjunto de noiva dourado com pulseiras",
     rateLabel: "Ouro {k} quilates",
     buyback: "Recompra: {p} / g",
     updated: "Atualizado a {d}",

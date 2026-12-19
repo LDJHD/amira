@@ -93,7 +93,7 @@ const it: Dict = {
     ctaShop: "Scopri la collezione",
     ctaShabka: "Shabka e matrimonio",
     todayRate: "Oro 21 carati oggi:",
-    heroAlt: "Bracciali rigidi cesellati in oro 21 carati",
+    heroAlt: "Parure da sposa dorata con bracciali",
     rateLabel: "Oro {k} carati",
     buyback: "Riacquisto: {p} / g",
     updated: "Aggiornato il {d}",

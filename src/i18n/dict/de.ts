@@ -93,7 +93,7 @@ const de: Dict = {
     ctaShop: "Kollektion entdecken",
     ctaShabka: "Shabka & Hochzeit",
     todayRate: "Gold 21 Karat heute:",
-    heroAlt: "Ziselierte Armreifen aus 21-karätigem Gold",
+    heroAlt: "Goldenes Brautschmuck-Set mit Armreifen",
     rateLabel: "Gold {k} Karat",
     buyback: "Ankauf: {p} / g",
     updated: "Aktualisiert am {d}",

@@ -93,7 +93,7 @@ const fr = {
     ctaShop: "Découvrir la collection",
     ctaShabka: "Shabka & mariage",
     todayRate: "Or 21 carats aujourd'hui :",
-    heroAlt: "Joncs en or 21 carats ciselés",
+    heroAlt: "Parure de mariée dorée et bracelets",
     rateLabel: "Or {k} carats",
     buyback: "Rachat : {p} / g",
     updated: "Mis à jour le {d}",

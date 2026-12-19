@@ -38,11 +38,10 @@ export default async function Home() {
               </p>
             )}
           </div>
-          <div className="relative mx-auto aspect-square w-full max-w-[300px] sm:max-w-[420px] md:max-w-[520px]">
-            <div className="absolute inset-6 rounded-full border border-gold/30" />
-            <div className="absolute inset-0 rounded-full border border-gold/15" />
+          <div className="relative mx-auto w-full max-w-[340px] pe-4 pb-4 sm:max-w-[460px] sm:pe-6 sm:pb-6 md:max-w-[540px]">
+            <div className="absolute start-4 top-4 end-0 bottom-0 border border-gold/50 sm:start-6 sm:top-6" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/site/hero.jpg" alt={H.heroAlt} className="absolute inset-12 h-[calc(100%-6rem)] w-[calc(100%-6rem)] rounded-full object-cover shadow-[0_0_80px_rgba(201,162,77,0.35)]" />
+            <img src="/images/site/hero-parure.jpg" alt={H.heroAlt} width={1200} height={1200} fetchPriority="high" className="relative aspect-square w-full object-cover shadow-[0_30px_80px_rgba(0,0,0,0.5)]" />
           </div>
         </div>
       </section>

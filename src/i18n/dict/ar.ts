@@ -93,7 +93,7 @@ const ar: Dict = {
     ctaShop: "اكتشفي المجموعة",
     ctaShabka: "الشبكة والزفاف",
     todayRate: "عيار ٢١ اليوم:",
-    heroAlt: "غوايش ذهب عيار ٢١ منقوشة",
+    heroAlt: "طقم عروس ذهبي مع غوايش",
     rateLabel: "ذهب عيار {k}",
     buyback: "سعر الشراء منك: {p} / جم",
     updated: "آخر تحديث {d}",

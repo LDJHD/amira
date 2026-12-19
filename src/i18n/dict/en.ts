@@ -93,7 +93,7 @@ const en: Dict = {
     ctaShop: "Explore the collection",
     ctaShabka: "Shabka & weddings",
     todayRate: "21K gold today:",
-    heroAlt: "Engraved 21 karat gold bangles",
+    heroAlt: "Golden bridal jewellery set with bangles",
     rateLabel: "{k}K gold",
     buyback: "Buyback: {p} / g",
     updated: "Updated {d}",
