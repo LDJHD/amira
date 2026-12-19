@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import OrderSummary from "@/components/OrderSummary";
+import { requireAdmin } from "@/lib/auth";
 import { queryOne } from "@/lib/db";
 import { getOrderByRef } from "@/lib/data";
 import { STATUS_LABELS } from "@/lib/format";
 import { updateOrderStatus } from "../../../actions";
 
 export default async function OrderAdmin({ params }: PageProps<"/admin/commandes/[id]">) {
+  await requireAdmin();
   const { id } = await params;
   const row = await queryOne<{ reference: string }>("SELECT reference FROM orders WHERE id = ?", [Number(id)]);
   if (!row) notFound();

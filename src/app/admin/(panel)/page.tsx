@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { requireAdmin } from "@/lib/auth";
 import { query, queryOne } from "@/lib/db";
 import { getRates } from "@/lib/data";
 import { dateTime, money, STATUS_LABELS } from "@/lib/format";
@@ -6,6 +7,7 @@ import { dateTime, money, STATUS_LABELS } from "@/lib/format";
 type Kpi = { orders_today: number; revenue_month: number; pending: number; low_stock: number; messages: number };
 
 export default async function Dashboard() {
+  await requireAdmin();
   const [kpi, recent, rates, low, freshness] = await Promise.all([
     queryOne<Kpi>(`SELECT
       (SELECT COUNT(*) FROM orders WHERE DATE(created_at) = CURDATE()) AS orders_today,

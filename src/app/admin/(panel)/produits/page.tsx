@@ -1,11 +1,13 @@
 import Link from "next/link";
 import ProductImage from "@/components/ProductImage";
+import { requireAdmin } from "@/lib/auth";
 import { query } from "@/lib/db";
 import { getRateMap, type ProductRow } from "@/lib/data";
 import { grams, money } from "@/lib/format";
 import { priceOf } from "@/lib/pricing";
 
 export default async function ProductsAdmin({ searchParams }: PageProps<"/admin/produits">) {
+  await requireAdmin();
   const sp = await searchParams;
   const q = String(sp.q ?? "").trim();
   const [rows, rates] = await Promise.all([

@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth";
 import { query } from "@/lib/db";
 import { dateTime } from "@/lib/format";
 import { toggleMessage } from "../../actions";
@@ -5,6 +6,7 @@ import { toggleMessage } from "../../actions";
 type Msg = { id: number; name: string; phone: string; subject: string; message: string; handled: number; created_at: Date };
 
 export default async function MessagesAdmin() {
+  await requireAdmin();
   const rows = await query<Msg>("SELECT * FROM contact_messages ORDER BY handled, created_at DESC LIMIT 200");
   return (
     <div className="max-w-4xl space-y-6">

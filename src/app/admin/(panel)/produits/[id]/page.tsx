@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { requireAdmin } from "@/lib/auth";
 import { queryOne } from "@/lib/db";
 import { getCategories, getRateMap, parseOptions, type ProductRow } from "@/lib/data";
 import { optionsToText } from "@/lib/options";
@@ -7,6 +8,7 @@ import { deleteProduct } from "../../../actions";
 import ProductForm from "../ProductForm";
 
 export default async function EditProduct({ params }: PageProps<"/admin/produits/[id]">) {
+  await requireAdmin();
   const { id } = await params;
   const [p, categories, rates] = await Promise.all([
     queryOne<ProductRow>("SELECT * FROM products WHERE id = ?", [Number(id)]),

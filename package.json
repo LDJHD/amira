@@ -10,7 +10,9 @@
     "db:setup": "tsx scripts/db-setup.ts",
     "db:export": "tsx scripts/db-setup.ts --sql-only",
     "db:sync": "tsx scripts/db-sync.ts",
-    "db:backup": "tsx scripts/db-backup.ts"
+    "db:backup": "tsx scripts/db-backup.ts",
+    "admin:local": "tsx scripts/admin-create.ts",
+    "admin:en-ligne": "tsx scripts/admin-create.ts --en-ligne"
   },
   "dependencies": {
     "mysql2": "^3.27.0",

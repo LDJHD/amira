@@ -1,8 +1,10 @@
+import { requireAdmin } from "@/lib/auth";
 import { getRates } from "@/lib/data";
 import { dateTime } from "@/lib/format";
 import { updateRates } from "../../actions";
 
 export default async function RatesAdmin({ searchParams }: PageProps<"/admin/cours">) {
+  await requireAdmin();
   const [rates, sp] = await Promise.all([getRates(), searchParams]);
   return (
     <div className="max-w-2xl space-y-6">

@@ -1,12 +1,12 @@
 import { redirect } from "next/navigation";
-import { isAdmin } from "@/lib/auth";
+import { currentAdmin } from "@/lib/auth";
 import LoginForm from "./LoginForm";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Administration", robots: { index: false } };
 
 export default async function LoginPage() {
-  if (await isAdmin()) redirect("/admin");
+  if (await currentAdmin()) redirect("/admin");
   return (
     <div className="grid min-h-screen place-items-center bg-ink px-4">
       <div className="w-full max-w-sm bg-ivory p-10">

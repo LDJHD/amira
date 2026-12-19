@@ -3,21 +3,58 @@
 import { revalidatePath } from "next/cache";
 import { parseOptionsText } from "@/lib/options";
 import { redirect } from "next/navigation";
-import { checkPassword, createSession, destroySession, isAdmin } from "@/lib/auth";
+import { checkCredentials, createSession, currentAdmin, destroyAllSessions, destroySession, requireAdmin } from "@/lib/auth";
 import { execute, queryOne } from "@/lib/db";
+import { cleanLogin, hashPassword, loginError, passwordError } from "@/lib/password";
 
 async function guard() {
-  if (!(await isAdmin())) throw new Error("Non autorisé");
+  if (!(await currentAdmin())) throw new Error("Non autorisé");
 }
 
-export async function login(_prev: { error?: string }, form: FormData): Promise<{ error?: string }> {
-  const pwd = String(form.get("password") ?? "");
-  if (!checkPassword(pwd)) {
-    await new Promise((r) => setTimeout(r, 600));
-    return { error: "Mot de passe incorrect." };
+type LoginState = { error?: string; login?: string };
+
+export async function login(_prev: LoginState, form: FormData): Promise<LoginState> {
+  const id = String(form.get("login") ?? "").slice(0, 200);
+  const password = String(form.get("password") ?? "").slice(0, 200);
+  let userId: number | null;
+  try {
+    userId = await checkCredentials(id, password);
+  } catch (e) {
+    console.error("Connexion admin :", e);
+    const missing = (e as { code?: string }).code === "ER_NO_SUCH_TABLE";
+    return { login: id, error: missing ? "Aucun compte n'a encore été créé pour ce site." : "Connexion impossible pour le moment. Réessayez." };
   }
-  await createSession();
+  // même message dans tous les cas, pour ne pas révéler quels comptes existent ou sont bloqués
+  if (!userId) return { login: id, error: "Identifiant ou mot de passe incorrect. Après 5 essais, l'accès est bloqué 15 minutes." };
+  await createSession(userId);
   redirect("/admin");
+}
+
+type AccountState = { error?: string; login?: string; name?: string };
+
+export async function updateAccount(_prev: AccountState, form: FormData): Promise<AccountState> {
+  const admin = await requireAdmin();
+  const s = (k: string) => String(form.get(k) ?? "");
+  const name = s("name").trim().slice(0, 120);
+  const newLogin = cleanLogin(s("login"));
+  const newPassword = s("new_password");
+  const fail = (error: string) => ({ error, login: newLogin, name });
+
+  if (!name) return fail("Le nom est obligatoire.");
+  const invalid = loginError(newLogin) ?? (newPassword ? passwordError(newPassword) : null);
+  if (invalid) return fail(invalid);
+  if (newPassword !== s("confirm_password")) return fail("Les deux nouveaux mots de passe sont différents.");
+  if ((await checkCredentials(admin.login, s("password").slice(0, 200))) !== admin.id) return fail("Mot de passe actuel incorrect. Après 5 essais, le compte est bloqué 15 minutes.");
+  if (await queryOne("SELECT id FROM admin_users WHERE login = ? AND id <> ?", [newLogin, admin.id])) return fail("Cet identifiant est déjà utilisé.");
+
+  await execute("UPDATE admin_users SET name = ?, login = ? WHERE id = ?", [name, newLogin, admin.id]);
+  if (newPassword) {
+    await execute("UPDATE admin_users SET password_hash = ? WHERE id = ?", [await hashPassword(newPassword), admin.id]);
+    await destroyAllSessions(admin.id);
+    await createSession(admin.id);
+  }
+  revalidatePath("/admin", "layout");
+  redirect("/admin/compte?ok=1");
 }
 
 export async function logout() {

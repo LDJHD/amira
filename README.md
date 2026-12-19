@@ -6,8 +6,9 @@ Site e-commerce de bijouterie en or (18, 21 et 24 carats) : Next.js 16 (App Rout
 
 ```bash
 npm install
-cp .env.example .env.local      # puis renseigner DATABASE_URL, ADMIN_PASSWORD, ADMIN_SECRET, NEXT_PUBLIC_WHATSAPP
+cp .env.example .env.local      # puis renseigner DATABASE_URL et NEXT_PUBLIC_WHATSAPP
 npm run db:setup                # crée la base, les tables et les 75 produits de départ
+npm run admin:local             # crée votre compte pour /admin
 npm run dev                     # http://localhost:3000
 ```
 
@@ -30,11 +31,18 @@ Le plus simple est d'importer le fichier `.env` (« Import from a .env file »).
 |---|---|
 | `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_DATABASE` | accès à la base en ligne (mot de passe écrit tel quel) |
 | `DB_SSL` | `true` pour une connexion chiffrée |
-| `ADMIN_PASSWORD` | un nouveau mot de passe solide pour `/admin` |
-| `ADMIN_SECRET` | chaîne aléatoire : `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` |
 | `NEXT_PUBLIC_WHATSAPP` | numéro WhatsApp réel, sans + ni espaces |
 
 Après avoir modifié une variable, relancer un déploiement. Les adresses IP de Netlify changent : l'hébergeur MySQL doit accepter les connexions de toutes les adresses. Choisir de préférence une région proche de celle des fonctions Netlify (États-Unis, côte est, par défaut).
+
+5. **Compte admin.** `npm run admin:en-ligne` crée le compte dans la base décrite par `.env` (une seule fois).
+
+## Compte administrateur
+
+- Le compte (identifiant + mot de passe) est dans la table `admin_users`, jamais dans un fichier. Seule l'empreinte scrypt du mot de passe est enregistrée : personne ne peut le relire.
+- Nom, identifiant et mot de passe se changent dans **/admin/compte**. Mot de passe oublié : relancer `npm run admin:en-ligne` avec le même identifiant.
+- Cinq mots de passe faux bloquent le compte 15 minutes. Une session dure 12 heures.
+- Les comptes ne sont pas inclus dans `npm run db:backup`.
 
 ## Logique de prix
 
@@ -67,14 +75,14 @@ Le site boutique est traduit en 11 langues : français (langue source), arabe (a
 
 ## Pages
 
-| Boutique | Admin (`/admin`, mot de passe `ADMIN_PASSWORD`) |
+| Boutique | Admin (`/admin`, compte personnel) |
 |---|---|
 | `/` accueil, cours du jour, catégories, sélection | `/admin` tableau de bord (CA, commandes, stock faible) |
 | `/boutique` filtres catégorie / carat / budget / tri / recherche | `/admin/cours` mise à jour des cours |
 | `/produit/[slug]` détail du prix, panier, WhatsApp | `/admin/produits` création, édition, suppression, aperçu du prix |
 | `/panier`, `/commande`, `/commande/confirmation/[ref]` | `/admin/commandes` statuts (l'annulation remet en stock) |
 | `/suivi` suivi par n° de commande + téléphone | `/admin/messages` demandes de contact |
-| `/cours-de-l-or` (calculateur), `/boutiques`, `/contact`, `/guide`, `/a-propos` (biographie d'Amira) | |
+| `/cours-de-l-or` (calculateur), `/boutiques`, `/contact`, `/guide`, `/a-propos` (biographie d'Amira) | `/admin/compte` nom, identifiant et mot de passe |
 
 ## À compléter avec la cliente
 

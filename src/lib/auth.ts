@@ -1,53 +1,73 @@
 import "server-only";
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
+import { cache } from "react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { execute, queryOne } from "./db";
+import { cleanLogin, verifyPassword } from "./password";
 
 const COOKIE = "aa_admin";
-const MAX_AGE = 60 * 60 * 12; // 12 h
+const HOURS = 12;
+const MAX_ATTEMPTS = 5;
+const LOCK_MINUTES = 15;
 
-function secret() {
-  const s = process.env.ADMIN_SECRET;
-  if (!s || s.length < 16) throw new Error("ADMIN_SECRET manquant ou trop court (16 caractères min.)");
-  return s;
+export type Admin = { id: number; login: string; name: string };
+
+const hashToken = (token: string) => createHash("sha256").update(token).digest("hex");
+
+/** Vérifie le mot de passe d'un compte ; après 5 échecs, le compte est bloqué 15 minutes. */
+export async function checkCredentials(login: string, password: string): Promise<number | null> {
+  const user = await queryOne<{ id: number; password_hash: string }>("SELECT id, password_hash FROM admin_users WHERE login = ?", [cleanLogin(login)]);
+  // L'essai est compté avant la vérification : des requêtes simultanées ne contournent pas la limite.
+  const counted = user && (await execute(
+    `UPDATE admin_users SET
+       locked_until = IF(failed_attempts + 1 >= ${MAX_ATTEMPTS}, UTC_TIMESTAMP() + INTERVAL ${LOCK_MINUTES} MINUTE, NULL),
+       failed_attempts = IF(failed_attempts + 1 >= ${MAX_ATTEMPTS}, 0, failed_attempts + 1)
+     WHERE id = ? AND (locked_until IS NULL OR locked_until <= UTC_TIMESTAMP())`,
+    [user.id]
+  )).affectedRows === 1;
+  const valid = await verifyPassword(password, user?.password_hash ?? null);
+  if (!user || !counted || !valid) return null;
+  await execute("UPDATE admin_users SET failed_attempts = 0, locked_until = NULL WHERE id = ?", [user.id]);
+  return user.id;
 }
 
-function sign(payload: string) {
-  return createHmac("sha256", secret()).update(payload).digest("hex");
-}
-
-export function checkPassword(input: string) {
-  const expected = process.env.ADMIN_PASSWORD ?? "";
-  const a = Buffer.from(input);
-  const b = Buffer.from(expected);
-  return expected.length > 0 && a.length === b.length && timingSafeEqual(a, b);
-}
-
-export async function createSession() {
-  const exp = Date.now() + MAX_AGE * 1000;
-  const token = `${exp}.${sign(String(exp))}`;
+export async function createSession(userId: number) {
+  const token = randomBytes(32).toString("base64url");
+  await execute("DELETE FROM admin_sessions WHERE expires_at <= UTC_TIMESTAMP()");
+  await execute(`INSERT INTO admin_sessions (token_hash, user_id, expires_at) VALUES (?, ?, UTC_TIMESTAMP() + INTERVAL ${HOURS} HOUR)`, [hashToken(token), userId]);
   (await cookies()).set(COOKIE, token, {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
     path: "/",
-    maxAge: MAX_AGE,
+    maxAge: HOURS * 3600,
   });
 }
 
 export async function destroySession() {
-  (await cookies()).delete(COOKIE);
+  const jar = await cookies();
+  const token = jar.get(COOKIE)?.value;
+  jar.delete(COOKIE);
+  if (token) await execute("DELETE FROM admin_sessions WHERE token_hash = ?", [hashToken(token)]);
 }
 
-export async function isAdmin() {
+/** Déconnecte tous les appareils de ce compte. */
+export async function destroyAllSessions(userId: number) {
+  await execute("DELETE FROM admin_sessions WHERE user_id = ?", [userId]);
+}
+
+/** Compte connecté, lu une seule fois par requête. */
+export const currentAdmin = cache(async (): Promise<Admin | null> => {
   const token = (await cookies()).get(COOKIE)?.value;
-  if (!token) return false;
-  const [exp, sig] = token.split(".");
-  if (!exp || !sig || Number(exp) < Date.now()) return false;
-  const expected = sign(exp);
-  return sig.length === expected.length && timingSafeEqual(Buffer.from(sig), Buffer.from(expected));
-}
+  if (!token) return null;
+  return queryOne<Admin>(
+    "SELECT u.id, u.login, u.name FROM admin_sessions s JOIN admin_users u ON u.id = s.user_id WHERE s.token_hash = ? AND s.expires_at > UTC_TIMESTAMP()",
+    [hashToken(token)]
+  );
+});
 
-export async function requireAdmin() {
-  if (!(await isAdmin())) redirect("/admin/login");
+/** À appeler dans CHAQUE page de l'admin : un layout seul ne protège pas les pages qu'il contient. */
+export async function requireAdmin(): Promise<Admin> {
+  return (await currentAdmin()) ?? redirect("/admin/login");
 }

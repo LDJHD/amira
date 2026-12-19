@@ -1,10 +1,12 @@
 import Link from "next/link";
+import { requireAdmin } from "@/lib/auth";
 import { query } from "@/lib/db";
 import { dateTime, money, PAYMENT_LABELS, STATUS_LABELS } from "@/lib/format";
 
 type Row = { id: number; reference: string; customer_name: string; phone: string; delivery_method: string; payment_method: string; total: number; status: string; created_at: Date; items: number };
 
 export default async function OrdersAdmin({ searchParams }: PageProps<"/admin/commandes">) {
+  await requireAdmin();
   const sp = await searchParams;
   const statut = String(sp.statut ?? "");
   const q = String(sp.q ?? "").trim();

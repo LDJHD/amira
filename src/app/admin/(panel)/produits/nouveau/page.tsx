@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { requireAdmin } from "@/lib/auth";
 import { getCategories, getRateMap } from "@/lib/data";
 import ProductForm from "../ProductForm";
 
 export default async function NewProduct() {
+  await requireAdmin();
   const [categories, rates] = await Promise.all([getCategories(), getRateMap()]);
   return (
     <div className="space-y-6">

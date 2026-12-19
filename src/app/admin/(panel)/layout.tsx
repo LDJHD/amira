@@ -11,10 +11,11 @@ const NAV = [
   { href: "/admin/produits", label: "Produits" },
   { href: "/admin/commandes", label: "Commandes" },
   { href: "/admin/messages", label: "Messages" },
+  { href: "/admin/compte", label: "Mon compte" },
 ];
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
-  await requireAdmin();
+  const admin = await requireAdmin();
   return (
     <div className="flex min-h-screen flex-col bg-[#f6f3ec] md:flex-row">
       <aside className="bg-ink text-ivory md:sticky md:top-0 md:h-screen md:w-60 md:shrink-0">
@@ -27,7 +28,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             <Link key={n.href} href={n.href} className="shrink-0 px-3 py-2.5 text-sm text-ivory/80 hover:bg-ivory/10 hover:text-ivory">{n.label}</Link>
           ))}
         </nav>
-        <div className="hidden space-y-2 p-6 md:absolute md:bottom-0 md:block">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 px-6 pb-4 md:absolute md:bottom-0 md:block md:space-y-2 md:p-6">
+          <p className="text-xs text-ivory/60">Connecté : <span className="text-ivory">{admin.name}</span></p>
           <Link href="/" target="_blank" className="block text-xs text-gold-light hover:underline">Voir le site ↗</Link>
           <form action={logout}><button className="text-xs text-ivory/60 hover:text-ivory">Se déconnecter</button></form>
         </div>

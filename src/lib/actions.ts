@@ -44,6 +44,8 @@ export async function quoteCart(lines: CartLine[]) {
 
 export type OrderState = { ok: boolean; error?: string; reference?: string; fieldErrors?: Record<string, string> };
 
+class StockError extends Error {}
+
 function newReference() {
   const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   const bytes = randomBytes(7);
@@ -99,7 +101,7 @@ export async function placeOrder(_prev: OrderState, form: FormData): Promise<Ord
     const orderId = (res as { insertId: number }).insertId;
     for (const i of items) {
       const [upd] = await conn.execute("UPDATE products SET stock = stock - ? WHERE id = ? AND stock >= ?", [i.qty, i.id, i.qty]);
-      if ((upd as { affectedRows: number }).affectedRows !== 1) throw new Error(fmt(E.stock, { name: i.name }));
+      if ((upd as { affectedRows: number }).affectedRows !== 1) throw new StockError(fmt(E.stock, { name: i.name }));
       await conn.execute(
         `INSERT INTO order_items (order_id, product_id, name, sku, option_label, karat, weight_g, rate_per_gram, making_per_gram, unit_price, quantity, line_total)
          VALUES (?,?,?,?,?,?,?,?,?,?,?,?)`,
@@ -109,7 +111,10 @@ export async function placeOrder(_prev: OrderState, form: FormData): Promise<Ord
     await conn.commit();
   } catch (e) {
     await conn.rollback();
-    return { ok: false, error: e instanceof Error ? e.message : E.save };
+    if (e instanceof StockError) return { ok: false, error: e.message };
+    // le détail d'une erreur SQL (serveur, utilisateur…) reste dans les journaux
+    console.error("Commande non enregistrée :", e);
+    return { ok: false, error: E.save };
   } finally {
     conn.release();
   }
