@@ -13,8 +13,17 @@ DROP TABLE IF EXISTS products;
 DROP TABLE IF EXISTS categories;
 DROP TABLE IF EXISTS gold_rates;
 DROP TABLE IF EXISTS stores;
+DROP TABLE IF EXISTS settings;
 
 SET FOREIGN_KEY_CHECKS = 1;
+
+-- Réglages du site (clé / valeur) : usd_egp = livres égyptiennes pour 1 dollar (prix affichés en dollars)
+CREATE TABLE settings (
+  k                VARCHAR(50)      NOT NULL PRIMARY KEY,
+  v                VARCHAR(255)     NOT NULL,
+  updated_at       TIMESTAMP        NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+INSERT INTO settings (k, v) VALUES ('usd_egp', '53.88');
 
 -- Cours de l'or par carat (prix au gramme, en EGP)
 CREATE TABLE gold_rates (

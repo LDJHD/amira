@@ -5,14 +5,15 @@ import { useI18n } from "@/i18n/client";
 import { roundPrice } from "@/lib/pricing";
 
 export default function GoldCalculator({ rates }: { rates: { karat: number; sell: number; buy: number }[] }) {
-  const { d, fmt, money } = useI18n();
+  const { d, fmt, money, usdRate } = useI18n();
+  const rate = usdRate ?? 1; // façon saisie dans la devise affichée, cours en EGP
   const C = d.calc;
   const [mode, setMode] = useState<"buy" | "sell">("buy");
   const [karat, setKarat] = useState(rates.find((r) => r.karat === 21)?.karat ?? rates[0]?.karat ?? 21);
   const [weight, setWeight] = useState(10);
-  const [making, setMaking] = useState(150);
+  const [making, setMaking] = useState(Math.round((150 / rate) * 100) / 100);
   const r = rates.find((x) => x.karat === karat);
-  const result = !r ? 0 : mode === "buy" ? roundPrice(weight * (r.sell + making)) : Math.floor(weight * r.buy);
+  const result = !r ? 0 : mode === "buy" ? roundPrice(weight * (r.sell + making * rate)) : Math.floor(weight * r.buy);
 
   return (
     <div className="border hairline bg-white p-5 sm:p-7">
@@ -34,7 +35,7 @@ export default function GoldCalculator({ rates }: { rates: { karat: number; sell
         {mode === "buy" && (
           <div>
             <label className="label" htmlFor="cm">{C.making}</label>
-            <input id="cm" type="number" min={0} step={5} className="field" value={making} onChange={(e) => setMaking(Math.max(0, Number(e.target.value)))} />
+            <input id="cm" type="number" min={0} step={usdRate ? 0.1 : 5} className="field" value={making} onChange={(e) => setMaking(Math.max(0, Number(e.target.value)))} />
           </div>
         )}
       </div>

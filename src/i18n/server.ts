@@ -3,6 +3,7 @@ import { cookies, headers } from "next/headers";
 import { DEFAULT_LOCALE, isLocale, LOCALE_COOKIE, localeInfo, matchAcceptLanguage, type Locale } from "./config";
 import { DICTS } from "./dictionaries";
 import { fmt, makeFormat } from "./format";
+import { getUsdRate } from "@/lib/currency";
 
 /** Langue de la requête : cookie choisi par le visiteur, sinon langue du navigateur, sinon français. */
 export async function getLocale(): Promise<Locale> {
@@ -18,7 +19,8 @@ export async function getLocale(): Promise<Locale> {
 export async function getI18n(override?: Locale) {
   const locale = override ?? (await getLocale());
   const d = DICTS[locale];
-  return { locale, d, dir: localeInfo(locale).dir, fmt, ...makeFormat(locale, d) };
+  const usd = await getUsdRate();
+  return { locale, d, usd, dir: localeInfo(locale).dir, fmt, ...makeFormat(locale, d, usd) };
 }
 
 export type I18n = Awaited<ReturnType<typeof getI18n>>;

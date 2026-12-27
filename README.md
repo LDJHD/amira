@@ -32,10 +32,18 @@ Le plus simple est d'importer le fichier `.env` (« Import from a .env file »).
 | `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_DATABASE` | accès à la base en ligne (mot de passe écrit tel quel) |
 | `DB_SSL` | `true` pour une connexion chiffrée |
 | `NEXT_PUBLIC_WHATSAPP` | numéro WhatsApp réel, sans + ni espaces |
+| `NEXT_PUBLIC_SITE_URL` | adresse définitive du site, ex. `https://amira-aldahab.com` (référencement : sitemap, liens canoniques, partages). Sans elle, l'adresse Netlify est utilisée |
+| `NEXT_PUBLIC_GOOGLE_VERIFICATION` | facultatif : code de vérification Google Search Console (balise meta) |
 
 Après avoir modifié une variable, relancer un déploiement. Les adresses IP de Netlify changent : l'hébergeur MySQL doit accepter les connexions de toutes les adresses. Choisir de préférence une région proche de celle des fonctions Netlify (États-Unis, côte est, par défaut).
 
 5. **Compte admin.** `npm run admin:en-ligne` crée le compte dans la base décrite par `.env` (une seule fois).
+
+## Mise en avant & référencement
+
+- **Pièces d'Amira en premier.** Un article est « présenté par Amira » s'il a une vidéo ou une photo qui n'est pas une photo d'illustration (liste dans `src/lib/photo-credits.ts`). Ces articles passent en tête de l'accueil, de la boutique (tri par défaut) et des suggestions (sans badge particulier). Un produit ajouté dans l'admin avec ses propres photos est donc mis en avant automatiquement.
+- **Vidéos d'accueil.** `public/videos/amira-presente-1.mp4` et `-2.mp4` (H.264, avec vignette `.jpg`), déclarées dans `src/app/(shop)/page.tsx`.
+- **SEO.** `/sitemap.xml` (pages, catégories, produits avec images) et `/robots.txt` sont générés automatiquement ; chaque produit a son titre, sa description, son lien canonique, son image de partage et ses données structurées Google (Product, prix en EGP, disponibilité, fil d'Ariane, vidéo). L'accueil déclare la bijouterie (JewelryStore, boutiques, TikTok) et la recherche du site. Panier, commande et suivi ne sont pas indexés. Après la mise en ligne : ajouter le site dans Google Search Console et y soumettre `https://<adresse>/sitemap.xml`.
 
 ## Compte administrateur
 

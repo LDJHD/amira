@@ -1,6 +1,6 @@
 /**
  * Met à jour une base existante SANS l'effacer (commandes, messages et prix modifiés dans l'admin sont conservés) :
- *   - ajoute les colonnes apparues depuis (video_url) ;
+ *   - ajoute les colonnes apparues depuis (video_url) et la table des réglages (taux du dollar) ;
  *   - insère les produits du catalogue de départ qui n'existent pas encore (repérés par leur SKU) ;
  *   - renseigne la vidéo des produits existants qui n'en ont pas.
  *   npm run db:sync
@@ -22,6 +22,12 @@ async function main() {
     await db.query("ALTER TABLE products ADD COLUMN video_url VARCHAR(500) NULL AFTER image_url");
     console.log("✔ Colonne video_url ajoutée");
   }
+
+  await db.query(
+    "CREATE TABLE IF NOT EXISTS settings (k VARCHAR(50) NOT NULL PRIMARY KEY, v VARCHAR(255) NOT NULL, updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci"
+  );
+  // taux par défaut s'il n'a jamais été réglé (un taux saisi dans l'admin est conservé)
+  await db.query("INSERT IGNORE INTO settings (k, v) VALUES ('usd_egp', '53.88')");
 
   const [rows] = (await db.query("SELECT sku, slug, video_url FROM products")) as unknown as [{ sku: string; slug: string; video_url: string | null }[]];
   const bySku = new Map(rows.map((r) => [r.sku, r]));

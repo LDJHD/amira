@@ -1,7 +1,7 @@
 import type { Dict } from "./fr";
 
 const de: Dict = {
-  currency: "EGP",
+  currency: "$",
   arrow: "→",
   meta: {
     title: "Amira Al Dahab — أميرة الدهب · Goldschmuck in 18, 21 & 24 Karat",
@@ -134,6 +134,10 @@ const de: Dict = {
     reelsTitle: "Amiras Schmuckstücke im Video",
     reelsText: "Im Geschäft gefilmt, getragen und vorgestellt von Amira. Video starten und das Stück zum Tagespreis bestellen.",
     reelsPlay: "Video abspielen",
+    heroVideo: "Amira präsentiert ihren Schmuck",
+    soundOn: "Ton einschalten",
+    soundOff: "Ton aus",
+    otherVideo: "Anderes Video ansehen",
   },
   shop: {
     collection: "Kollektion",
@@ -297,7 +301,7 @@ const de: Dict = {
     sell: "Ich verkaufe",
     karat: "Karat",
     weight: "Gewicht (g)",
-    making: "Arbeitslohn (EGP / g)",
+    making: "Arbeitslohn ($ / g)",
     estimated: "Geschätzter Preis",
     buyback: "Geschätzter Ankaufswert",
   },

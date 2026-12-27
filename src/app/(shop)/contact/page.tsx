@@ -4,7 +4,7 @@ import { SITE, whatsappLink } from "@/lib/format";
 import { getI18n } from "@/i18n/server";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: (await getI18n()).d.meta.contact };
+  return { title: (await getI18n()).d.meta.contact, alternates: { canonical: "/contact" } };
 }
 
 export default async function ContactPage() {

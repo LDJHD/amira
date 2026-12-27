@@ -3,7 +3,7 @@ import CartView from "./CartView";
 import { getI18n } from "@/i18n/server";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: (await getI18n()).d.meta.cart };
+  return { title: (await getI18n()).d.meta.cart, robots: { index: false, follow: false } };
 }
 
 export default async function CartPage() {

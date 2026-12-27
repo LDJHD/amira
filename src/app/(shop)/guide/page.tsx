@@ -3,7 +3,7 @@ import { FREE_SHIPPING_FROM, SHIPPING_FLAT } from "@/lib/pricing";
 import { getI18n } from "@/i18n/server";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: (await getI18n()).d.meta.guide };
+  return { title: (await getI18n()).d.meta.guide, alternates: { canonical: "/guide" } };
 }
 
 export default async function GuidePage() {

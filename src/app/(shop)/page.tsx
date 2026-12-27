@@ -1,11 +1,16 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import JewelArt from "@/components/JewelArt";
 import ProductCard from "@/components/ProductCard";
 import VideoCard from "@/components/VideoCard";
+import HeroVideos from "@/components/HeroVideos";
 import { getCategories, getFeatured, getRates, getStores, getWithVideo, videoCover } from "@/lib/data";
 import { SITE } from "@/lib/format";
 import { FREE_SHIPPING_FROM } from "@/lib/pricing";
 import { getI18n } from "@/i18n/server";
+import { absoluteUrl, jsonLdString, OG_IMAGE, ORGANIZATION_ID, SITE_URL } from "@/lib/seo";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default async function Home() {
   const [rates, categories, featured, stores, reels, i18n] = await Promise.all([getRates(), getCategories(), getFeatured(8), getStores(), getWithVideo(4), getI18n()]);
@@ -15,9 +20,44 @@ export default async function Home() {
   const r21 = rates.find((r) => r.karat === 21);
   const exampleWeight = 10;
   const exampleMaking = 150;
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "JewelryStore",
+      "@id": ORGANIZATION_ID,
+      name: "Amira Al Dahab",
+      alternateName: ["أميرة الدهب", "amira_aldahab"],
+      description: d.meta.description,
+      url: SITE_URL,
+      logo: absoluteUrl("/images/amira/logo.jpg"),
+      image: [absoluteUrl("/images/amira/vitrine.jpg"), absoluteUrl(OG_IMAGE)],
+      priceRange: "$$",
+      currenciesAccepted: "USD, EGP",
+      paymentAccepted: "Cash, Credit Card",
+      areaServed: { "@type": "Country", name: "Egypt" },
+      sameAs: [SITE.tiktok],
+      address: stores[0] ? { "@type": "PostalAddress", streetAddress: stores[0].address, addressLocality: stores[0].city, addressCountry: "EG" } : undefined,
+      department: stores.map((s) => ({
+        "@type": "JewelryStore",
+        name: `Amira Al Dahab — ${s.name}`,
+        address: { "@type": "PostalAddress", streetAddress: s.address, addressLocality: s.city, addressCountry: "EG" },
+        hasMap: s.map_url ?? undefined,
+      })),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: "Amira Al Dahab",
+      url: SITE_URL,
+      inLanguage: locale,
+      publisher: { "@id": ORGANIZATION_ID },
+      potentialAction: { "@type": "SearchAction", target: `${SITE_URL}/boutique?q={search_term_string}`, "query-input": "required name=search_term_string" },
+    },
+  ];
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
       {/* ——— HERO */}
       <section className="relative overflow-hidden bg-ink text-ivory">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-5 py-12 sm:py-16 md:grid-cols-2 md:px-8 md:py-24">
@@ -29,7 +69,7 @@ export default async function Home() {
             {locale !== "ar" && <p className="mt-4 font-arabic text-xl text-gold-light md:text-2xl" dir="rtl">ذهب عيار ١٨ و٢١ و٢٤ — بسعر اليوم</p>}
             <p className="mt-6 max-w-lg text-ivory/70">{H.intro}</p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <Link href="/boutique" className="btn btn-gold">{H.ctaShop}</Link>
+              <a href="#selection" className="btn btn-gold">{H.ctaShop}</a>
               <Link href="/boutique?categorie=parures-shabka" className="btn btn-light">{H.ctaShabka}</Link>
             </div>
             {r21 && (
@@ -38,10 +78,17 @@ export default async function Home() {
               </p>
             )}
           </div>
-          <div className="relative mx-auto w-full max-w-[340px] pe-4 pb-4 sm:max-w-[460px] sm:pe-6 sm:pb-6 md:max-w-[540px]">
-            <div className="absolute start-4 top-4 end-0 bottom-0 border border-gold/50 sm:start-6 sm:top-6" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/site/hero-parure.jpg" alt={H.heroAlt} width={1200} height={1200} fetchPriority="high" className="relative aspect-square w-full object-cover shadow-[0_30px_80px_rgba(0,0,0,0.5)]" />
+          <div className="order-first px-6 sm:px-10 md:order-none md:px-0">
+            <HeroVideos
+              clips={[
+                { src: "/videos/amira-presente-1.mp4", poster: "/videos/amira-presente-1.jpg" },
+                { src: "/videos/amira-presente-2.mp4", poster: "/videos/amira-presente-2.jpg" },
+              ]}
+              label={H.heroVideo}
+              soundOn={H.soundOn}
+              soundOff={H.soundOff}
+              other={H.otherVideo}
+            />
           </div>
         </div>
       </section>
@@ -93,7 +140,7 @@ export default async function Home() {
       </section>
 
       {/* ——— SÉLECTION */}
-      <section className="bg-white/60 py-16 md:py-20">
+      <section id="selection" className="scroll-mt-24 bg-white/60 py-16 md:py-20">
         <div className="mx-auto max-w-7xl px-4 md:px-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>

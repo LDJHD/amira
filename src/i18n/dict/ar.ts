@@ -1,7 +1,7 @@
 import type { Dict } from "./fr";
 
 const ar: Dict = {
-  currency: "ج.م",
+  currency: "$",
   arrow: "←",
   meta: {
     title: "أميرة الدهب — Amira Al Dahab · مشغولات ذهب عيار ١٨ و٢١ و٢٤",
@@ -134,6 +134,10 @@ const ar: Dict = {
     reelsTitle: "قطع أميرة بالفيديو",
     reelsText: "مصوّرة في المحل، تلبسها وتعرضها أميرة بنفسها. شغّلي الفيديو، ثم اطلبي القطعة بسعر اليوم.",
     reelsPlay: "تشغيل الفيديو",
+    heroVideo: "أميرة بتعرض عليكي القطع بنفسها",
+    soundOn: "تشغيل الصوت",
+    soundOff: "كتم الصوت",
+    otherVideo: "شاهدي الفيديو الآخر",
   },
   shop: {
     collection: "مجموعة",
@@ -297,7 +301,7 @@ const ar: Dict = {
     sell: "أبيع",
     karat: "العيار",
     weight: "الوزن (جم)",
-    making: "المصنعية (ج.م / جم)",
+    making: "المصنعية ($ / جم)",
     estimated: "السعر التقديري",
     buyback: "قيمة البيع التقديرية",
   },

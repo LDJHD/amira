@@ -4,7 +4,7 @@ import { getStores } from "@/lib/data";
 import { getI18n } from "@/i18n/server";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: (await getI18n()).d.meta.stores };
+  return { title: (await getI18n()).d.meta.stores, alternates: { canonical: "/boutiques" } };
 }
 
 export default async function StoresPage() {

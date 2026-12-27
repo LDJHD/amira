@@ -3,7 +3,7 @@ import { PHOTO_CREDITS } from "@/lib/photo-credits";
 import { getI18n } from "@/i18n/server";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: (await getI18n()).d.meta.credits };
+  return { title: (await getI18n()).d.meta.credits, alternates: { canonical: "/credits-photos" } };
 }
 
 export default async function CreditsPage() {

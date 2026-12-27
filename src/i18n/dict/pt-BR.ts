@@ -161,7 +161,7 @@ const ptBR: Dict = {
     howText: "A mão de obra (« المصنعية ») remunera o trabalho do artesão: é menor em barras e moedas e maior em joias finamente trabalhadas.",
     buybackText: "Na recompra, só o metal é pago pela cotação de recompra; a mão de obra não é reembolsada. Por isso barras e libras de ouro são as preferidas para poupar.",
   },
-  calc: { ...pt.calc, making: "Mão de obra (EGP / g)" },
+  calc: { ...pt.calc, making: "Mão de obra ($ / g)" },
   stores: {
     ...pt.stores,
     title: "Nossas lojas",

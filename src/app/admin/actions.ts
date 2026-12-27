@@ -74,6 +74,10 @@ export async function updateRates(form: FormData) {
       );
     }
   }
+  const usd = Number(form.get("usd_egp"));
+  if (usd > 0) {
+    await execute("INSERT INTO settings (k, v) VALUES ('usd_egp', ?) ON DUPLICATE KEY UPDATE v = VALUES(v)", [String(usd)]);
+  }
   revalidatePath("/", "layout");
   redirect("/admin/cours?ok=1");
 }

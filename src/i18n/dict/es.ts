@@ -1,7 +1,7 @@
 import type { Dict } from "./fr";
 
 const es: Dict = {
-  currency: "EGP",
+  currency: "$",
   arrow: "→",
   meta: {
     title: "Amira Al Dahab — أميرة الدهب · Joyas de oro de 18, 21 y 24 quilates",
@@ -134,6 +134,10 @@ const es: Dict = {
     reelsTitle: "Las piezas de Amira en vídeo",
     reelsText: "Grabadas en la tienda, llevadas y presentadas por Amira. Reproduce el vídeo y pide la pieza al precio del día.",
     reelsPlay: "Reproducir el vídeo",
+    heroVideo: "Amira te presenta sus joyas",
+    soundOn: "Activar sonido",
+    soundOff: "Silenciar",
+    otherVideo: "Ver el otro vídeo",
   },
   shop: {
     collection: "Colección",
@@ -297,7 +301,7 @@ const es: Dict = {
     sell: "Vendo",
     karat: "Quilates",
     weight: "Peso (g)",
-    making: "Hechura (EGP / g)",
+    making: "Hechura ($ / g)",
     estimated: "Precio estimado",
     buyback: "Valor de recompra estimado",
   },

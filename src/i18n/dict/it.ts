@@ -1,7 +1,7 @@
 import type { Dict } from "./fr";
 
 const it: Dict = {
-  currency: "EGP",
+  currency: "$",
   arrow: "→",
   meta: {
     title: "Amira Al Dahab — أميرة الدهب · Gioielli in oro 18, 21 e 24 carati",
@@ -134,6 +134,10 @@ const it: Dict = {
     reelsTitle: "I gioielli di Amira in video",
     reelsText: "Filmati in negozio, indossati e presentati da Amira. Avvia il video, poi ordina il pezzo al prezzo del giorno.",
     reelsPlay: "Riproduci il video",
+    heroVideo: "Amira vi presenta i suoi gioielli",
+    soundOn: "Attiva l'audio",
+    soundOff: "Disattiva l'audio",
+    otherVideo: "Guarda l'altro video",
   },
   shop: {
     collection: "Collezione",
@@ -297,7 +301,7 @@ const it: Dict = {
     sell: "Rivendo",
     karat: "Carati",
     weight: "Peso (g)",
-    making: "Lavorazione (EGP / g)",
+    making: "Lavorazione ($ / g)",
     estimated: "Prezzo stimato",
     buyback: "Valore di riacquisto stimato",
   },

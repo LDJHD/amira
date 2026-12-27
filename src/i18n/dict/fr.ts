@@ -1,7 +1,7 @@
 // Dictionnaire de référence. Les autres langues doivent avoir exactement les mêmes clés
 // (le type `Dict` l'impose). Les {variables} sont remplacées à l'affichage.
 const fr = {
-  currency: "EGP",
+  currency: "$",
   arrow: "→",
   meta: {
     title: "Amira Al Dahab — أميرة الدهب · Bijoux en or 18, 21 & 24 carats",
@@ -134,6 +134,10 @@ const fr = {
     reelsTitle: "Les pièces d'Amira en vidéo",
     reelsText: "Filmées en boutique, portées et présentées par Amira. Lancez la vidéo, puis commandez la pièce au prix du jour.",
     reelsPlay: "Lire la vidéo",
+    heroVideo: "Amira vous présente ses bijoux",
+    soundOn: "Activer le son",
+    soundOff: "Couper le son",
+    otherVideo: "Voir l'autre vidéo",
   },
   shop: {
     collection: "Collection",
@@ -297,7 +301,7 @@ const fr = {
     sell: "Je revends",
     karat: "Carat",
     weight: "Poids (g)",
-    making: "Façon (EGP / g)",
+    making: "Façon ($ / g)",
     estimated: "Prix estimé",
     buyback: "Valeur de rachat estimée",
   },

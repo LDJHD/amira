@@ -1,7 +1,7 @@
 import type { Dict } from "./fr";
 
 const ru: Dict = {
-  currency: "EGP",
+  currency: "$",
   arrow: "→",
   meta: {
     title: "Amira Al Dahab — أميرة الدهب · Золотые украшения 750, 875 и 999 пробы",
@@ -134,6 +134,10 @@ const ru: Dict = {
     reelsTitle: "Украшения Амиры на видео",
     reelsText: "Снято в магазине: Амира сама примеряет и показывает украшения. Включите видео и закажите изделие по цене дня.",
     reelsPlay: "Смотреть видео",
+    heroVideo: "Амира представляет свои украшения",
+    soundOn: "Включить звук",
+    soundOff: "Выключить звук",
+    otherVideo: "Смотреть другое видео",
   },
   shop: {
     collection: "Коллекция",
@@ -297,7 +301,7 @@ const ru: Dict = {
     sell: "Продаю",
     karat: "Проба",
     weight: "Вес (г)",
-    making: "Работа (EGP / г)",
+    making: "Работа ($ / г)",
     estimated: "Ориентировочная цена",
     buyback: "Ориентировочная сумма выкупа",
   },

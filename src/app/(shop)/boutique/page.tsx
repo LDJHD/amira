@@ -6,8 +6,23 @@ import { BUDGETS, KARATS, SORT_KEYS } from "@/lib/shop-filters";
 import { getCategories, getProducts, type ProductFilters } from "@/lib/data";
 import { getI18n } from "@/i18n/server";
 
-export async function generateMetadata(): Promise<Metadata> {
-  return { title: (await getI18n()).d.meta.shop };
+export async function generateMetadata({ searchParams }: PageProps<"/boutique">): Promise<Metadata> {
+  const sp = await searchParams;
+  const one = (k: string) => (Array.isArray(sp[k]) ? sp[k]![0] : sp[k]) as string | undefined;
+  const [categories, { d }] = await Promise.all([getCategories(), getI18n()]);
+  const cat = categories.find((c) => c.slug === one("categorie"));
+  // une recherche ou un filtre (carat, budget, tri) n'est pas une page à indexer : Google garde la version sans filtre
+  const filtered = ["q", "carat", "budget", "tri"].some((k) => one(k));
+  const canonical = cat ? `/boutique?categorie=${cat.slug}` : "/boutique";
+  const title = cat ? `${cat.name}${cat.name_ar ? ` — ${cat.name_ar}` : ""}` : d.meta.shop;
+  const description = cat ? [cat.tagline, d.meta.description].filter(Boolean).join(" ") : d.meta.description;
+  return {
+    title,
+    description,
+    alternates: { canonical },
+    openGraph: { url: canonical, title, description, images: cat?.image_url ? [{ url: cat.image_url, alt: cat.name }] : undefined },
+    robots: filtered ? { index: false, follow: true } : undefined,
+  };
 }
 
 export default async function Shop({ searchParams }: PageProps<"/boutique">) {

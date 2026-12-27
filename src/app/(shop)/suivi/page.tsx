@@ -4,7 +4,7 @@ import { getOrderByRef } from "@/lib/data";
 import { getI18n } from "@/i18n/server";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: (await getI18n()).d.meta.track };
+  return { title: (await getI18n()).d.meta.track, robots: { index: false, follow: false } };
 }
 
 const digits = (s: string) => s.replace(/\D/g, "").slice(-8);

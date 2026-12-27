@@ -12,7 +12,7 @@ type Values = { categorie?: string; q?: string; carat?: string; budget?: string;
  * (carat, budget, tri), la recherche après une courte pause de frappe.
  */
 export default function ShopFilters({ values, activeCount }: { values: Values; activeCount: number }) {
-  const { d, num } = useI18n();
+  const { d, money, usdRate } = useI18n();
   const S = d.shop;
   const router = useRouter();
   const pathname = usePathname();
@@ -74,7 +74,7 @@ export default function ShopFilters({ values, activeCount }: { values: Values; a
           <label className="label" htmlFor="budget">{S.budget}</label>
           <select id="budget" value={values.budget ?? ""} onChange={(e) => go({ budget: e.target.value || undefined })} className="field">
             <option value="">{S.noLimit}</option>
-            {BUDGETS.map((b) => <option key={b} value={b}>{num(b)} {d.currency}</option>)}
+            {BUDGETS.map((b) => <option key={b} value={b}>{money(b * (usdRate ?? 1))}</option>)}
           </select>
         </div>
 

@@ -1,7 +1,7 @@
 import type { Dict } from "./fr";
 
 const zh: Dict = {
-  currency: "埃镑",
+  currency: "$",
   arrow: "→",
   meta: {
     title: "Amira Al Dahab — أميرة الدهب · 18K、21K、24K 黄金首饰",
@@ -134,6 +134,10 @@ const zh: Dict = {
     reelsTitle: "Amira 的珠宝视频",
     reelsText: "在店内拍摄，由 Amira 亲自佩戴展示。播放视频，然后以当日金价下单。",
     reelsPlay: "播放视频",
+    heroVideo: "Amira 亲自为您展示珠宝",
+    soundOn: "打开声音",
+    soundOff: "静音",
+    otherVideo: "观看另一个视频",
   },
   shop: {
     collection: "系列",
@@ -297,7 +301,7 @@ const zh: Dict = {
     sell: "我要卖",
     karat: "成色",
     weight: "重量（克）",
-    making: "工费（埃镑 / 克）",
+    making: "工费（美元 / 克）",
     estimated: "预估价格",
     buyback: "预估回收价值",
   },

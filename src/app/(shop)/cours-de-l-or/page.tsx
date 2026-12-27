@@ -5,7 +5,7 @@ import { getRates } from "@/lib/data";
 import { getI18n } from "@/i18n/server";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: (await getI18n()).d.meta.rates };
+  return { title: (await getI18n()).d.meta.rates, alternates: { canonical: "/cours-de-l-or" } };
 }
 
 export default async function RatesPage() {

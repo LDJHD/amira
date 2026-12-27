@@ -1,7 +1,7 @@
 import type { Dict } from "./fr";
 
 const en: Dict = {
-  currency: "EGP",
+  currency: "$",
   arrow: "→",
   meta: {
     title: "Amira Al Dahab — أميرة الدهب · 18, 21 & 24 karat gold jewellery",
@@ -134,6 +134,10 @@ const en: Dict = {
     reelsTitle: "Amira's pieces on video",
     reelsText: "Filmed in the shop, worn and presented by Amira. Play the video, then order the piece at today's price.",
     reelsPlay: "Play video",
+    heroVideo: "Amira presents her jewellery",
+    soundOn: "Turn sound on",
+    soundOff: "Mute",
+    otherVideo: "See the other video",
   },
   shop: {
     collection: "Collection",
@@ -297,7 +301,7 @@ const en: Dict = {
     sell: "I'm selling",
     karat: "Karat",
     weight: "Weight (g)",
-    making: "Making (EGP / g)",
+    making: "Making ($ / g)",
     estimated: "Estimated price",
     buyback: "Estimated buyback value",
   },

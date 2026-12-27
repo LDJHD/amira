@@ -8,7 +8,7 @@ import { getI18n } from "@/i18n/server";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { d } = await getI18n();
-  return { title: d.meta.about, description: d.about.lead };
+  return { title: d.meta.about, description: d.about.lead, alternates: { canonical: "/a-propos" } };
 }
 
 const GALLERY = ["/images/amira/vitrine.jpg", "/images/amira/certificat.jpg", "/images/amira/lingots.jpg", "/images/amira/comptoir.jpg"];

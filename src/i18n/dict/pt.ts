@@ -2,7 +2,7 @@ import type { Dict } from "./fr";
 
 // Português europeu
 const pt: Dict = {
-  currency: "EGP",
+  currency: "$",
   arrow: "→",
   meta: {
     title: "Amira Al Dahab — أميرة الدهب · Joias em ouro de 18, 21 e 24 quilates",
@@ -135,6 +135,10 @@ const pt: Dict = {
     reelsTitle: "As peças da Amira em vídeo",
     reelsText: "Filmadas na loja, usadas e apresentadas pela Amira. Veja o vídeo e encomende a peça ao preço do dia.",
     reelsPlay: "Reproduzir o vídeo",
+    heroVideo: "A Amira apresenta as suas joias",
+    soundOn: "Ativar som",
+    soundOff: "Silenciar",
+    otherVideo: "Ver o outro vídeo",
   },
   shop: {
     collection: "Coleção",
@@ -298,7 +302,7 @@ const pt: Dict = {
     sell: "Vendo",
     karat: "Quilates",
     weight: "Peso (g)",
-    making: "Feitio (EGP / g)",
+    making: "Feitio ($ / g)",
     estimated: "Preço estimado",
     buyback: "Valor de recompra estimado",
   },

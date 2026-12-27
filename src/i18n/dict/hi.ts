@@ -1,7 +1,7 @@
 import type { Dict } from "./fr";
 
 const hi: Dict = {
-  currency: "EGP",
+  currency: "$",
   arrow: "→",
   meta: {
     title: "Amira Al Dahab — أميرة الدهب · 18, 21 और 24 कैरेट सोने के गहने",
@@ -134,6 +134,10 @@ const hi: Dict = {
     reelsTitle: "अमीरा के गहने वीडियो में",
     reelsText: "दुकान में फ़िल्माए गए, अमीरा ख़ुद पहनकर दिखाती हैं। वीडियो चलाएँ, फिर आज के भाव पर गहना ऑर्डर करें।",
     reelsPlay: "वीडियो चलाएँ",
+    heroVideo: "अमीरा अपने गहने दिखाती हैं",
+    soundOn: "आवाज़ चालू करें",
+    soundOff: "आवाज़ बंद करें",
+    otherVideo: "दूसरा वीडियो देखें",
   },
   shop: {
     collection: "कलेक्शन",
@@ -297,7 +301,7 @@ const hi: Dict = {
     sell: "मैं बेच रहा/रही हूँ",
     karat: "कैरेट",
     weight: "वज़न (ग्रा)",
-    making: "मेकिंग (EGP / ग्रा)",
+    making: "मेकिंग ($ / ग्रा)",
     estimated: "अनुमानित कीमत",
     buyback: "अनुमानित वापसी मूल्य",
   },

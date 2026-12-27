@@ -4,7 +4,7 @@ import { getI18n } from "@/i18n/server";
 import CheckoutForm from "./CheckoutForm";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: (await getI18n()).d.meta.checkout };
+  return { title: (await getI18n()).d.meta.checkout, robots: { index: false, follow: false } };
 }
 
 export default async function CheckoutPage() {
